@@ -3,18 +3,45 @@ Feature: Sissemakse # features/sissemakse.feature:1
   tahan kontole raha juurde panna,
   et mul oleks raha, mida kulutada.
   Scenario: Sissemakse suurendab j‰‰ki  # features/sissemakse.feature:6
-    Given konto j‰‰k on 0 Ä             # None
+    Given konto j‰‰k on 0 Ä             # features/steps/konto_steps.py:18
+      Traceback (most recent call last):
+        File "C:\Users\test\Desktop\Praktika\koolitˆˆd\bdd-pangakonto\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\test\Desktop\Praktika\koolitˆˆd\bdd-pangakonto\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\konto_steps.py", line 20, in step_konto_jaak
+          raise NotImplementedError("STEP: konto j‰‰k on X Ä")
+      NotImplementedError: STEP: konto j‰‰k on X Ä
+
     When teen sissemakse 50 Ä           # None
     Then konto j‰‰k on 50 Ä             # None
 
   Scenario: Mitu sissemakset liidetakse kokku  # features/sissemakse.feature:11
-    Given konto j‰‰k on 10 Ä                   # None
+    Given konto j‰‰k on 10 Ä                   # features/steps/konto_steps.py:18
+      Traceback (most recent call last):
+        File "C:\Users\test\Desktop\Praktika\koolitˆˆd\bdd-pangakonto\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\test\Desktop\Praktika\koolitˆˆd\bdd-pangakonto\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\konto_steps.py", line 20, in step_konto_jaak
+          raise NotImplementedError("STEP: konto j‰‰k on X Ä")
+      NotImplementedError: STEP: konto j‰‰k on X Ä
+
     When teen sissemakse 2.50 Ä                # None
     And teen sissemakse 7.50 Ä                 # None
     Then konto j‰‰k on 20 Ä                    # None
 
   Scenario: Null- vıi negatiivne sissemakse annab vea  # features/sissemakse.feature:17
-    Given konto j‰‰k on 10 Ä                           # None
+    Given konto j‰‰k on 10 Ä                           # features/steps/konto_steps.py:18
+      Traceback (most recent call last):
+        File "C:\Users\test\Desktop\Praktika\koolitˆˆd\bdd-pangakonto\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\test\Desktop\Praktika\koolitˆˆd\bdd-pangakonto\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\konto_steps.py", line 20, in step_konto_jaak
+          raise NotImplementedError("STEP: konto j‰‰k on X Ä")
+      NotImplementedError: STEP: konto j‰‰k on X Ä
+
     When proovin teha sissemakse -5 Ä                  # None
     Then tuleb veateade "Summa peab olema positiivne"  # None
     And konto j‰‰k on endiselt 10 Ä                    # None
