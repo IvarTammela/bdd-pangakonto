@@ -1,0 +1,10 @@
+[project]
+name = "bdd-pangakonto"
+version = "1.0.0"
+description = "Pangakonto mini-rakendus BDD (behave) ja TDD (pytest) põhimõtetel"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

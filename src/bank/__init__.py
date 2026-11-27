@@ -1,0 +1,1 @@
+"""Pangakonto: BDD + TDD harjutus."""
