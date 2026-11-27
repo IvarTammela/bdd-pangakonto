@@ -14,4 +14,4 @@ jobs:
       - name: Unit-testid (pytest)
         run: pytest -v
       - name: BDD stsenaariumid (behave)
-        run: behave --strict --no-color
+        run: behave --no-color

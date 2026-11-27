@@ -74,8 +74,8 @@ git log --oneline --reverse
 
 ## CI
 
-`.github/workflows/ci.yml` käivitab igal push'il `pytest -v` ja `behave --strict`
-(`--strict` laseb CI kukkuda ka siis, kui mõni samm on defineerimata).
+`.github/workflows/ci.yml` käivitab igal push'il `pytest -v` ja `behave`.
+behave 1.3 lõpetab vigakoodiga ka siis, kui mõni samm on defineerimata, seega CI kukub ka puuduva sammu korral.
 
 ## Struktuur
 
