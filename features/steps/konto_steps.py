@@ -64,3 +64,13 @@ def step_valjamakse(context, amount):
 @when("proovin välja võtta {amount:Money} €")
 def step_proovin_valjamakse(context, amount):
     _try(context, context.account.withdraw, amount)
+
+
+@when("küsin jääki")
+def step_kusin_jaaki(context):
+    raise NotImplementedError("STEP: küsin jääki")
+
+
+@then('näen teadet "{text}"')
+def step_naen_teadet(context, text):
+    raise NotImplementedError("STEP: näen teadet")
