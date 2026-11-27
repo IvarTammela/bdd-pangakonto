@@ -5,7 +5,7 @@ from decimal import Decimal
 import parse
 from behave import given, register_type, then, when
 
-from bank.account import Account, InvalidAmount
+from bank.account import Account, InsufficientFunds, InvalidAmount
 
 
 @parse.with_pattern(r"-?\d+(?:[.,]\d+)?")
@@ -53,9 +53,12 @@ def step_jaak_endiselt(context, amount):
 
 @when("võtan välja {amount:Money} €")
 def step_valjamakse(context, amount):
-    raise NotImplementedError("STEP: võtan välja X €")
+    context.account.withdraw(amount)
 
 
 @when("proovin välja võtta {amount:Money} €")
 def step_proovin_valjamakse(context, amount):
-    raise NotImplementedError("STEP: proovin välja võtta X €")
+    try:
+        context.account.withdraw(amount)
+    except (InvalidAmount, InsufficientFunds) as error:
+        context.error = error
