@@ -1,3 +1,24 @@
+Feature: Jäägi küsimine # features/jaak.feature:1
+  Kontoomanikuna
+  tahan näha oma konto jääki loetaval kujul,
+  et teada, palju raha mul on.
+  Scenario: Jääk kuvatakse eesti vormingus  # features/jaak.feature:6
+    Given konto jääk on 1234.5 €            # features/steps/konto_steps.py:28
+    When küsin jääki                        # None
+    Then näen teadet "Jääk: 1 234,50 €"     # None
+
+  Scenario: Jääk pärast mitut tehingut  # features/jaak.feature:11
+    Given konto jääk on 0 €             # features/steps/konto_steps.py:28
+    When teen sissemakse 100 €          # features/steps/konto_steps.py:33
+    And võtan välja 30.25 €             # features/steps/konto_steps.py:59
+    And küsin jääki                     # None
+    Then näen teadet "Jääk: 69,75 €"    # None
+
+  Scenario: Tühja konto jääk        # features/jaak.feature:18
+    Given konto jääk on 0 €         # features/steps/konto_steps.py:28
+    When küsin jääki                # None
+    Then näen teadet "Jääk: 0,00 €" # None
+
 Feature: Sissemakse # features/sissemakse.feature:1
   Kontoomanikuna
   tahan kontole raha juurde panna,
