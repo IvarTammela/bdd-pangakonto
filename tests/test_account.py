@@ -47,3 +47,16 @@ def test_negatiivne_valjamakse_annab_vea():
     with pytest.raises(InvalidAmount):
         account.withdraw(Decimal("-5"))
     assert account.balance == Decimal("20")
+
+
+@pytest.mark.parametrize(
+    "balance, expected",
+    [
+        (Decimal("0"), "Jääk: 0,00 €"),
+        (Decimal("69.75"), "Jääk: 69,75 €"),
+        (Decimal("1234.5"), "Jääk: 1 234,50 €"),
+        (Decimal("1000000"), "Jääk: 1 000 000,00 €"),
+    ],
+)
+def test_jaagi_teade_on_eesti_vormingus(balance, expected):
+    assert Account(balance).balance_text() == expected
