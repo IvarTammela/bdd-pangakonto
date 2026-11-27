@@ -5,12 +5,16 @@ from decimal import Decimal
 ZERO = Decimal("0")
 
 
-class InvalidAmount(ValueError):
+class AccountError(Exception):
+    """Kõigi kontotehingu vigade ühine ülemklass: tehing jäeti tegemata, jääk ei muutunud."""
+
+
+class InvalidAmount(AccountError):
     """Summa ei sobi tehinguks (null või negatiivne)."""
 
 
-class InsufficientFunds(Exception):
-    pass
+class InsufficientFunds(AccountError):
+    """Väljamakse on suurem kui jääk."""
 
 
 class Account:
@@ -26,7 +30,7 @@ class Account:
         _require_positive(amount)
         self._balance += amount
 
-    def withdraw(self, amount):
+    def withdraw(self, amount: Decimal) -> None:
         _require_positive(amount)
         if amount > self._balance:
             raise InsufficientFunds("Saldo ei kata")

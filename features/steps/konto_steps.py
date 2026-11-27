@@ -5,7 +5,7 @@ from decimal import Decimal
 import parse
 from behave import given, register_type, then, when
 
-from bank.account import Account, InsufficientFunds, InvalidAmount
+from bank.account import Account, AccountError
 
 
 @parse.with_pattern(r"-?\d+(?:[.,]\d+)?")
@@ -15,6 +15,14 @@ def parse_money(text):
 
 
 register_type(Money=parse_money)
+
+
+def _try(context, operation, amount):
+    """"Proovin ..." sammud: tehingu viga salvestatakse kontrollimiseks Then-sammus."""
+    try:
+        operation(amount)
+    except AccountError as error:
+        context.error = error
 
 
 @given("konto jääk on {amount:Money} €")
@@ -29,10 +37,7 @@ def step_sissemakse(context, amount):
 
 @when("proovin teha sissemakse {amount:Money} €")
 def step_proovin_sissemakse(context, amount):
-    try:
-        context.account.deposit(amount)
-    except InvalidAmount as error:
-        context.error = error
+    _try(context, context.account.deposit, amount)
 
 
 @then("konto jääk on {amount:Money} €")
@@ -58,7 +63,4 @@ def step_valjamakse(context, amount):
 
 @when("proovin välja võtta {amount:Money} €")
 def step_proovin_valjamakse(context, amount):
-    try:
-        context.account.withdraw(amount)
-    except (InvalidAmount, InsufficientFunds) as error:
-        context.error = error
+    _try(context, context.account.withdraw, amount)

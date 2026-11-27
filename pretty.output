@@ -3,45 +3,45 @@ Feature: Sissemakse # features/sissemakse.feature:1
   tahan kontole raha juurde panna,
   et mul oleks raha, mida kulutada.
   Scenario: Sissemakse suurendab j‰‰ki  # features/sissemakse.feature:6
-    Given konto j‰‰k on 0 Ä             # features/steps/konto_steps.py:20
-    When teen sissemakse 50 Ä           # features/steps/konto_steps.py:25
-    Then konto j‰‰k on 50 Ä             # features/steps/konto_steps.py:38
+    Given konto j‰‰k on 0 Ä             # features/steps/konto_steps.py:28
+    When teen sissemakse 50 Ä           # features/steps/konto_steps.py:33
+    Then konto j‰‰k on 50 Ä             # features/steps/konto_steps.py:43
 
   Scenario: Mitu sissemakset liidetakse kokku  # features/sissemakse.feature:11
-    Given konto j‰‰k on 10 Ä                   # features/steps/konto_steps.py:20
-    When teen sissemakse 2.50 Ä                # features/steps/konto_steps.py:25
-    And teen sissemakse 7.50 Ä                 # features/steps/konto_steps.py:25
-    Then konto j‰‰k on 20 Ä                    # features/steps/konto_steps.py:38
+    Given konto j‰‰k on 10 Ä                   # features/steps/konto_steps.py:28
+    When teen sissemakse 2.50 Ä                # features/steps/konto_steps.py:33
+    And teen sissemakse 7.50 Ä                 # features/steps/konto_steps.py:33
+    Then konto j‰‰k on 20 Ä                    # features/steps/konto_steps.py:43
 
   Scenario: Null- vıi negatiivne sissemakse annab vea  # features/sissemakse.feature:17
-    Given konto j‰‰k on 10 Ä                           # features/steps/konto_steps.py:20
-    When proovin teha sissemakse -5 Ä                  # features/steps/konto_steps.py:30
-    Then tuleb veateade "Summa peab olema positiivne"  # features/steps/konto_steps.py:43
-    And konto j‰‰k on endiselt 10 Ä                    # features/steps/konto_steps.py:49
+    Given konto j‰‰k on 10 Ä                           # features/steps/konto_steps.py:28
+    When proovin teha sissemakse -5 Ä                  # features/steps/konto_steps.py:38
+    Then tuleb veateade "Summa peab olema positiivne"  # features/steps/konto_steps.py:48
+    And konto j‰‰k on endiselt 10 Ä                    # features/steps/konto_steps.py:54
 
 Feature: V‰ljamakse # features/valjamakse.feature:1
   Kontoomanikuna
   tahan kontolt raha v‰lja vıtta,
   aga ainult nii palju, kui kontol on.
   Scenario: V‰ljamakse v‰hendab j‰‰ki  # features/valjamakse.feature:6
-    Given konto j‰‰k on 50 Ä           # features/steps/konto_steps.py:20
-    When vıtan v‰lja 20 Ä              # features/steps/konto_steps.py:54
-    Then konto j‰‰k on 30 Ä            # features/steps/konto_steps.py:38
+    Given konto j‰‰k on 50 Ä           # features/steps/konto_steps.py:28
+    When vıtan v‰lja 20 Ä              # features/steps/konto_steps.py:59
+    Then konto j‰‰k on 30 Ä            # features/steps/konto_steps.py:43
 
   Scenario: Kogu j‰‰gi saab v‰lja vıtta  # features/valjamakse.feature:11
-    Given konto j‰‰k on 20 Ä             # features/steps/konto_steps.py:20
-    When vıtan v‰lja 20 Ä                # features/steps/konto_steps.py:54
-    Then konto j‰‰k on 0 Ä               # features/steps/konto_steps.py:38
+    Given konto j‰‰k on 20 Ä             # features/steps/konto_steps.py:28
+    When vıtan v‰lja 20 Ä                # features/steps/konto_steps.py:59
+    Then konto j‰‰k on 0 Ä               # features/steps/konto_steps.py:43
 
   Scenario: Puuduvate vahenditega v‰ljamakse annab vea  # features/valjamakse.feature:16
-    Given konto j‰‰k on 20 Ä                            # features/steps/konto_steps.py:20
-    When proovin v‰lja vıtta 30 Ä                       # features/steps/konto_steps.py:59
-    Then tuleb veateade "Saldo ei kata"                 # features/steps/konto_steps.py:43
-    And konto j‰‰k on endiselt 20 Ä                     # features/steps/konto_steps.py:49
+    Given konto j‰‰k on 20 Ä                            # features/steps/konto_steps.py:28
+    When proovin v‰lja vıtta 30 Ä                       # features/steps/konto_steps.py:64
+    Then tuleb veateade "Saldo ei kata"                 # features/steps/konto_steps.py:48
+    And konto j‰‰k on endiselt 20 Ä                     # features/steps/konto_steps.py:54
 
   Scenario: Negatiivne v‰ljamakse annab vea           # features/valjamakse.feature:22
-    Given konto j‰‰k on 20 Ä                          # features/steps/konto_steps.py:20
-    When proovin v‰lja vıtta -5 Ä                     # features/steps/konto_steps.py:59
-    Then tuleb veateade "Summa peab olema positiivne" # features/steps/konto_steps.py:43
-    And konto j‰‰k on endiselt 20 Ä                   # features/steps/konto_steps.py:49
+    Given konto j‰‰k on 20 Ä                          # features/steps/konto_steps.py:28
+    When proovin v‰lja vıtta -5 Ä                     # features/steps/konto_steps.py:64
+    Then tuleb veateade "Summa peab olema positiivne" # features/steps/konto_steps.py:48
+    And konto j‰‰k on endiselt 20 Ä                   # features/steps/konto_steps.py:54
 
