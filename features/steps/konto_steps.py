@@ -5,6 +5,8 @@ from decimal import Decimal
 import parse
 from behave import given, register_type, then, when
 
+from bank.account import Account, InvalidAmount
+
 
 @parse.with_pattern(r"-?\d+(?:[.,]\d+)?")
 def parse_money(text):
@@ -17,29 +19,33 @@ register_type(Money=parse_money)
 
 @given("konto jääk on {amount:Money} €")
 def step_konto_jaak(context, amount):
-    raise NotImplementedError("STEP: konto jääk on X €")
+    context.account = Account(amount)
 
 
 @when("teen sissemakse {amount:Money} €")
 def step_sissemakse(context, amount):
-    raise NotImplementedError("STEP: teen sissemakse X €")
+    context.account.deposit(amount)
 
 
 @when("proovin teha sissemakse {amount:Money} €")
 def step_proovin_sissemakse(context, amount):
-    raise NotImplementedError("STEP: proovin teha sissemakse X €")
+    try:
+        context.account.deposit(amount)
+    except InvalidAmount as error:
+        context.error = error
 
 
 @then("konto jääk on {amount:Money} €")
 def step_jaak_on(context, amount):
-    raise NotImplementedError("STEP: konto jääk on X €")
+    assert context.account.balance == amount, f"jääk on {context.account.balance}, oodati {amount}"
 
 
 @then('tuleb veateade "{message}"')
 def step_veateade(context, message):
-    raise NotImplementedError("STEP: tuleb veateade")
+    assert context.error is not None, "viga ei tekkinud"
+    assert str(context.error) == message
 
 
 @then("konto jääk on endiselt {amount:Money} €")
 def step_jaak_endiselt(context, amount):
-    raise NotImplementedError("STEP: konto jääk on endiselt X €")
+    assert context.account.balance == amount, f"jääk muutus: {context.account.balance}"
