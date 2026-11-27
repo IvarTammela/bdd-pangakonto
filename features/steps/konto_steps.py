@@ -68,9 +68,9 @@ def step_proovin_valjamakse(context, amount):
 
 @when("küsin jääki")
 def step_kusin_jaaki(context):
-    raise NotImplementedError("STEP: küsin jääki")
+    context.message = context.account.balance_text()
 
 
 @then('näen teadet "{text}"')
 def step_naen_teadet(context, text):
-    raise NotImplementedError("STEP: näen teadet")
+    assert context.message == text, f"nähti {context.message!r}"

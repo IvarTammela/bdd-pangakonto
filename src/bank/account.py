@@ -36,6 +36,11 @@ class Account:
             raise InsufficientFunds("Saldo ei kata")
         self._balance -= amount
 
+    def balance_text(self):
+        text = f"{self._balance:,.2f}"
+        text = text.replace(",", " ").replace(".", ",")
+        return f"Jääk: {text} €"
+
 
 def _require_positive(amount: Decimal) -> None:
     if amount <= ZERO:
