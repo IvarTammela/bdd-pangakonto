@@ -2,6 +2,8 @@
 
 from decimal import Decimal
 
+from bank.money import format_eur
+
 ZERO = Decimal("0")
 
 
@@ -36,10 +38,8 @@ class Account:
             raise InsufficientFunds("Saldo ei kata")
         self._balance -= amount
 
-    def balance_text(self):
-        text = f"{self._balance:,.2f}"
-        text = text.replace(",", " ").replace(".", ",")
-        return f"Jääk: {text} €"
+    def balance_text(self) -> str:
+        return f"Jääk: {format_eur(self._balance)}"
 
 
 def _require_positive(amount: Decimal) -> None:
