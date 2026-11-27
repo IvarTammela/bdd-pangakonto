@@ -25,23 +25,59 @@ Feature: Väljamakse # features/valjamakse.feature:1
   aga ainult nii palju, kui kontol on.
   Scenario: Väljamakse vähendab jääki  # features/valjamakse.feature:6
     Given konto jääk on 50 €           # features/steps/konto_steps.py:20
-    When võtan välja 20 €              # None
+    When võtan välja 20 €              # features/steps/konto_steps.py:54
+      Traceback (most recent call last):
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\konto_steps.py", line 56, in step_valjamakse
+          raise NotImplementedError("STEP: võtan välja X €")
+      NotImplementedError: STEP: võtan välja X €
+
     Then konto jääk on 30 €            # None
 
   Scenario: Kogu jäägi saab välja võtta  # features/valjamakse.feature:11
     Given konto jääk on 20 €             # features/steps/konto_steps.py:20
-    When võtan välja 20 €                # None
+    When võtan välja 20 €                # features/steps/konto_steps.py:54
+      Traceback (most recent call last):
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\konto_steps.py", line 56, in step_valjamakse
+          raise NotImplementedError("STEP: võtan välja X €")
+      NotImplementedError: STEP: võtan välja X €
+
     Then konto jääk on 0 €               # None
 
   Scenario: Puuduvate vahenditega väljamakse annab vea  # features/valjamakse.feature:16
     Given konto jääk on 20 €                            # features/steps/konto_steps.py:20
-    When proovin välja võtta 30 €                       # None
+    When proovin välja võtta 30 €                       # features/steps/konto_steps.py:59
+      Traceback (most recent call last):
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\konto_steps.py", line 61, in step_proovin_valjamakse
+          raise NotImplementedError("STEP: proovin välja võtta X €")
+      NotImplementedError: STEP: proovin välja võtta X €
+
     Then tuleb veateade "Saldo ei kata"                 # None
     And konto jääk on endiselt 20 €                     # None
 
   Scenario: Negatiivne väljamakse annab vea           # features/valjamakse.feature:22
     Given konto jääk on 20 €                          # features/steps/konto_steps.py:20
-    When proovin välja võtta -5 €                     # None
+    When proovin välja võtta -5 €                     # features/steps/konto_steps.py:59
+      Traceback (most recent call last):
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\test\Desktop\Praktika\koolitööd\bdd-pangakonto\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\konto_steps.py", line 61, in step_proovin_valjamakse
+          raise NotImplementedError("STEP: proovin välja võtta X €")
+      NotImplementedError: STEP: proovin välja võtta X €
+
     Then tuleb veateade "Summa peab olema positiivne" # None
     And konto jääk on endiselt 20 €                   # None
 

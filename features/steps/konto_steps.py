@@ -49,3 +49,13 @@ def step_veateade(context, message):
 @then("konto jääk on endiselt {amount:Money} €")
 def step_jaak_endiselt(context, amount):
     assert context.account.balance == amount, f"jääk muutus: {context.account.balance}"
+
+
+@when("võtan välja {amount:Money} €")
+def step_valjamakse(context, amount):
+    raise NotImplementedError("STEP: võtan välja X €")
+
+
+@when("proovin välja võtta {amount:Money} €")
+def step_proovin_valjamakse(context, amount):
+    raise NotImplementedError("STEP: proovin välja võtta X €")
